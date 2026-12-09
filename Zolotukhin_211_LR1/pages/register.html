@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Реєстрація — 3legant.</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html">3legant.</a>
+  </header>
+
+  <main>
+    <img src="../images/sign-in.jpg" alt="Світло-сіре крісло з пледом">
+    <h1>Реєстрація</h1>
+    <p>Вже маєте акаунт? <a href="login.html">Увійти</a></p>
+
+    <form action="#" method="post">
+      <p>
+        <label for="email">Електронна пошта</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+      </p>
+      <p>
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="Не менше 8 символів"
+               pattern="[A-Za-z0-9]{8,}" title="Латинські літери та цифри, не менше 8 символів" required>
+      </p>
+      <p>
+        <label for="password-repeat">Повторіть пароль</label>
+        <input type="password" id="password-repeat" name="password-repeat" placeholder="Не менше 8 символів"
+               pattern="[A-Za-z0-9]{8,}" title="Латинські літери та цифри, не менше 8 символів" required>
+      </p>
+      <button type="reset">Очистити</button>
+      <button type="submit">Зареєструватися</button>
+    </form>
+  </main>
+</body>
+</html>
