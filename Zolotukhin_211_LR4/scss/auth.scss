@@ -1,0 +1,35 @@
+$form-width: 28.5rem;
+$phone: 767px;
+
+@mixin phone {
+  @media (max-width: $phone) {
+    @content;
+  }
+}
+
+.auth {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 4rem;
+  align-items: center;
+  padding-bottom: 2rem;
+
+  div {
+    max-width: $form-width;
+  }
+
+  input {
+    padding: 0 0 0.5rem;
+    border: none;
+    border-bottom: 1px solid var(--gray);
+    border-radius: 0;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  @include phone {
+    grid-template-columns: 1fr;
+  }
+}

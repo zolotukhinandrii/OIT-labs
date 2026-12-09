@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анкета покупця — 3legant.</title>
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+</head>
+<body>
+  <header class="border-bottom">
+    <nav class="navbar navbar-expand-md">
+      <div class="container">
+        <a class="navbar-brand fw-medium" href="../index.html">3legant.</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Товари</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="../index.html#rooms">Кімнати</a></li>
+                <li><a class="dropdown-item" href="../index.html#products">Новинки</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#articles">Статті</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#contact">Контакти</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="survey.html">Анкета</a></li>
+          </ul>
+          <form class="d-flex my-2 my-md-0" action="../index.html" method="get">
+            <input class="form-control me-2" type="search" name="q" placeholder="Пошук товарів..." aria-label="Пошук">
+            <button class="btn btn-outline-dark" type="submit">Шукати</button>
+          </form>
+          <button type="button" class="btn btn-dark ms-md-3" data-bs-toggle="modal" data-bs-target="#signin">Увійти</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h1>Анкета покупця</h1>
+        <p class="lead text-body-secondary mb-4">Допоможіть нам стати кращими — це займе 2 хвилини.</p>
+
+        <form action="#" method="post" class="row g-4">
+          <div class="col-md-6">
+            <label for="login" class="form-label">Логін</label>
+            <input type="text" class="form-control" id="login" name="login" placeholder="Ваш логін" required>
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label">Електронна пошта</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+          <div class="col-auto">
+            <label for="room" class="form-label">Яка кімната для вас у пріоритеті?</label>
+            <select class="form-select" id="room" name="room">
+              <option value="living-room" selected>Вітальня</option>
+              <option value="bedroom">Спальня</option>
+              <option value="kitchen">Кухня</option>
+              <option value="bathroom">Ванна кімната</option>
+            </select>
+          </div>
+          <div class="w-100 mt-0"></div>
+
+          <fieldset class="col-md-4">
+            <legend class="fs-6 fw-semibold">Як часто ви оновлюєте інтер'єр?</legend>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="frequency" id="often" value="often">
+                <label class="form-check-label" for="often">Кілька разів на рік</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="frequency" id="yearly" value="yearly">
+                <label class="form-check-label" for="yearly">Раз на рік</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="frequency" id="rarely" value="rarely">
+                <label class="form-check-label" for="rarely">Рідше</label>
+              </div>
+          </fieldset>
+          <fieldset class="col-md-4">
+            <legend class="fs-6 fw-semibold">Як ви оцінюєте наш магазин?</legend>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="rating" id="rating-5" value="5">
+                <label class="form-check-label" for="rating-5">Чудово</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="rating" id="rating-4" value="4">
+                <label class="form-check-label" for="rating-4">Добре</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="rating" id="rating-3" value="3">
+                <label class="form-check-label" for="rating-3">Нормально</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="rating" id="rating-2" value="2">
+                <label class="form-check-label" for="rating-2">Погано</label>
+              </div>
+          </fieldset>
+          <fieldset class="col-md-4">
+            <legend class="fs-6 fw-semibold">Які товари вас цікавлять?</legend>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="interests" id="furniture" value="furniture">
+                <label class="form-check-label" for="furniture">Меблі</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="interests" id="lighting" value="lighting">
+                <label class="form-check-label" for="lighting">Освітлення</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="interests" id="textile" value="textile">
+                <label class="form-check-label" for="textile">Текстиль</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="interests" id="decor" value="decor">
+                <label class="form-check-label" for="decor">Декор</label>
+              </div>
+          </fieldset>
+
+          <div class="col-12">
+            <label for="wishes" class="form-label">Ваші побажання</label>
+            <textarea class="form-control" id="wishes" name="wishes" rows="5" placeholder="Що нам варто покращити?"></textarea>
+          </div>
+          <div class="col-12">
+            <button type="reset" class="btn btn-outline-dark">Очистити</button>
+            <button type="submit" class="btn btn-dark">Надіслати</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-white py-5 mt-5">
+    <div class="container d-flex flex-wrap justify-content-center align-items-center gap-4">
+      <a class="text-white text-decoration-none fs-4" href="../index.html">3legant.</a>
+      <p class="mb-0 small text-white-50">Магазин подарунків і декору</p>
+      <div class="d-flex gap-4">
+        <a class="text-white" href="https://www.instagram.com/" aria-label="Instagram">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" stroke-width="1.5" stroke="currentColor"/><circle cx="18" cy="6" r="1" fill="currentColor"/><circle cx="12" cy="12" r="5" stroke-width="1.5" stroke="currentColor"/></svg>
+        </a>
+        <a class="text-white" href="https://www.facebook.com/" aria-label="Facebook">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 3H15C12.2386 3 10 5.23858 10 8V10H6V14H10V21H14V14H18V10H14V8C14 7.44772 14.4477 7 15 7H18V3Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+        </a>
+        <a class="text-white" href="https://www.youtube.com/" aria-label="YouTube">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="18" rx="4" stroke-width="1.5" stroke="currentColor"/><path d="M9 14.382V9.61803C9 8.87465 9.78231 8.39116 10.4472 8.72361L15.2111 11.1056C15.9482 11.4741 15.9482 12.5259 15.2111 12.8944L10.4472 15.2764C9.78231 15.6088 9 15.1253 9 14.382Z" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/></svg>
+        </a>
+      </div>
+      <p class="w-100 mb-0 pt-3 border-top border-secondary text-center small text-white-50">&copy; 2026 3legant. Усі права захищено.</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="signin" tabindex="-1" aria-labelledby="signin-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-4" id="signin-title">Вхід</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+        </div>
+        <div class="modal-body">
+          <p>Немає акаунта? <a class="link-dark" href="register.html">Зареєструватися</a></p>
+          <form action="#" method="post">
+            <div class="mb-3">
+              <label for="signin-email" class="form-label">Електронна пошта</label>
+              <input type="email" class="form-control" id="signin-email" name="email" placeholder="name@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="signin-password" class="form-label">Пароль</label>
+              <input type="password" class="form-control" id="signin-password" name="password" placeholder="Ваш пароль" required>
+            </div>
+            <button type="submit" class="btn btn-dark w-100">Увійти</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
