@@ -16,6 +16,7 @@
 }
 .auth input:focus {
   outline: none;
+  border-color: var(--black);
 }
 @media (max-width: 767px) {
   .auth {

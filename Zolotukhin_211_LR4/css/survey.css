@@ -1,0 +1,11 @@
+.form-check-input {
+  padding: 0;
+}
+
+form .btn-outline-dark {
+  margin-bottom: 0;
+}
+
+form .btn-outline-dark:hover {
+  background-color: var(--bs-dark);
+}

@@ -60,6 +60,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -121,18 +122,38 @@ header, main {
 }
 
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 2rem;
+  gap: 1rem;
   padding-top: 1rem;
   padding-bottom: 1rem;
+  background-color: var(--white);
 }
 
-header > a:first-child, footer > a:first-child {
+header > a:first-child, footer a:first-child {
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 500;
+  line-height: 1;
+}
+
+#signin-toggle, #menu-toggle, #submenu-toggle, #reviews input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+#menu-toggle:focus-visible + label,
+#submenu-toggle:focus-visible + label,
+#signin-toggle:focus-visible ~ header label[for="signin-toggle"],
+#reviews input:focus-visible ~ p {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
 }
 
 header nav {
@@ -141,20 +162,20 @@ header nav {
 
 nav ul {
   display: flex;
-  gap: 0.5rem 2.5rem;
+  gap: 2.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-nav a {
+nav a, nav label {
   font-family: var(--font-heading);
   font-size: var(--caption-1);
   font-weight: 500;
   color: var(--gray);
 }
 
-nav a:hover {
+nav a:hover, nav label:hover {
   color: var(--black);
 }
 
@@ -175,63 +196,97 @@ nav li ul {
   border-radius: 0.5rem;
 }
 
-nav li:hover ul {
+nav li:hover ul, nav li:focus-within ul {
+  display: block;
+}
+
+nav a {
   display: block;
 }
 
 nav li li a {
-  display: block;
   padding: 0.25rem 1rem;
 }
 
 header label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
   cursor: pointer;
 }
 
-header label:hover {
+header > label:hover, header form label:hover {
   opacity: 0.7;
 }
 
-header label[for="menu-toggle"] {
+#menu-toggle, header label[for="menu-toggle"] {
   display: none;
 }
 
 header form {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0 1rem;
-  border: 1px solid var(--gray);
-  border-radius: 0.375rem;
+}
+
+header form label {
+  position: relative;
+  z-index: 1;
+  transition: visibility 0s 0.3s;
+}
+
+header form:focus-within label {
+  visibility: hidden;
+  transition: none;
 }
 
 header input {
-  width: 12rem;
-  padding: 0.4375rem 0;
+  position: absolute;
+  right: 3rem;
+  width: 2.5rem;
+  padding-left: 2.5rem;
+  padding-right: 0;
   font-size: var(--caption-1);
-  border: none;
+  border-color: transparent;
+  transition: all 0.3s;
 }
 
-header input:focus {
+header form:focus-within input {
+  width: 14rem;
+  padding-left: 3rem;
+  padding-right: 3rem;
   outline: none;
 }
 
-header form:focus-within {
-  border-color: var(--black);
-}
-
 header button {
-  order: -1;
+  display: flex;
+  position: absolute;
+  right: 3.5rem;
   padding: 0;
-  line-height: 1;
   color: var(--black);
   background-color: transparent;
   border: none;
+  visibility: hidden;
+  transition: all 0.3s;
 }
 
 header button:hover {
   background-color: transparent;
-  opacity: 0.7;
+}
+
+header form:focus-within button {
+  right: 15rem;
+  visibility: visible;
+}
+
+header form + button {
+  opacity: 0;
+  transition: all 0.1s;
+}
+
+header form:focus-within + button {
+  visibility: visible;
+  opacity: 1;
+  transition: all 0.1s 0.2s;
 }
 
 .hero {
@@ -328,6 +383,11 @@ section h2 {
   gap: 1.5rem;
 }
 
+#products article {
+  display: flex;
+  flex-direction: column;
+}
+
 #products h3 {
   margin: 0.75rem 0 0.25rem;
   font: inherit;
@@ -342,6 +402,7 @@ section h2 {
 
 #products button {
   width: 100%;
+  margin-top: auto;
 }
 
 #articles {
@@ -372,6 +433,16 @@ time {
 #reviews div {
   display: flex;
   transition: transform 0.5s;
+  animation: reviews-auto 25s infinite;
+}
+
+#reviews:hover div, #reviews:hover label,
+#reviews:focus-within div, #reviews:focus-within label {
+  animation-play-state: paused;
+}
+
+#reviews input:checked ~ div, #reviews input:checked ~ p label {
+  animation: none;
 }
 
 #review-2:checked ~ div {
@@ -380,6 +451,14 @@ time {
 
 #review-3:checked ~ div {
   transform: translateX(-200%);
+}
+
+#review-4:checked ~ div {
+  transform: translateX(-300%);
+}
+
+#review-5:checked ~ div {
+  transform: translateX(-400%);
 }
 
 #reviews figure {
@@ -419,15 +498,34 @@ blockquote {
 #reviews label {
   width: 0.5rem;
   height: 0.5rem;
-  background-color: var(--border);
+  background-color: var(--gray);
   border-radius: 1rem;
   cursor: pointer;
   transition: width 0.3s;
+  animation: review-dot 25s infinite;
+}
+
+#reviews label[for="review-2"] {
+  animation-delay: 5s;
+}
+
+#reviews label[for="review-3"] {
+  animation-delay: 10s;
+}
+
+#reviews label[for="review-4"] {
+  animation-delay: 15s;
+}
+
+#reviews label[for="review-5"] {
+  animation-delay: 20s;
 }
 
 #review-1:checked ~ p label[for="review-1"],
 #review-2:checked ~ p label[for="review-2"],
-#review-3:checked ~ p label[for="review-3"] {
+#review-3:checked ~ p label[for="review-3"],
+#review-4:checked ~ p label[for="review-4"],
+#review-5:checked ~ p label[for="review-5"] {
   width: 1.875rem;
   background-color: var(--black);
 }
@@ -508,16 +606,26 @@ p > input, p > textarea {
 }
 
 footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 1.5rem;
   margin-top: 2.5rem;
-  padding: 3rem 1rem 2rem;
-  text-align: center;
+  padding: 2rem 1rem 0;
   color: var(--white);
   background-color: var(--black);
+}
+
+footer div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+footer div + div {
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--gray);
 }
 
 footer p {
@@ -526,11 +634,13 @@ footer p {
   color: var(--light-gray);
 }
 
-footer p:last-child {
-  flex-basis: 100%;
-  max-width: 70rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--gray);
+footer a + p {
+  padding-left: 2rem;
+  border-left: 1px solid var(--gray);
+}
+
+footer div + div p {
+  margin-right: auto;
 }
 
 footer small {
@@ -599,6 +709,18 @@ footer small {
   cursor: pointer;
 }
 
+.modal input {
+  padding: 0 0 0.5rem;
+  border-width: 0 0 1px;
+  border-color: var(--gray);
+  border-radius: 0;
+}
+
+.modal input:focus {
+  outline: none;
+  border-color: var(--black);
+}
+
 .modal button {
   width: 100%;
 }
@@ -625,13 +747,38 @@ footer small {
   }
 }
 
+@keyframes reviews-auto {
+  0%, 17%, 100% {
+    transform: translateX(0);
+  }
+  20%, 37% {
+    transform: translateX(-100%);
+  }
+  40%, 57% {
+    transform: translateX(-200%);
+  }
+  60%, 77% {
+    transform: translateX(-300%);
+  }
+  80%, 97% {
+    transform: translateX(-400%);
+  }
+}
+
+@keyframes review-dot {
+  0%, 17%, 100% {
+    width: 1.875rem;
+    background-color: var(--black);
+  }
+  20%, 97% {
+    width: 0.5rem;
+    background-color: var(--gray);
+  }
+}
+
 @media (max-width: 1023px) {
   nav ul {
     column-gap: 1.5rem;
-  }
-
-  header input {
-    width: 8rem;
   }
 
   #products button {
@@ -640,18 +787,29 @@ footer small {
 }
 
 @media (max-width: 767px) {
-  header {
-    column-gap: 0.5rem;
+  #menu-toggle {
+    display: block;
   }
 
   header label[for="menu-toggle"] {
-    display: block;
+    display: flex;
     order: -1;
   }
 
-  header nav, header form {
+  header label[for="menu-toggle"] svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  header nav {
     display: none;
-    flex-basis: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0 1rem 1rem;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--light-gray);
   }
 
   #menu-toggle:checked ~ nav {
@@ -659,9 +817,16 @@ footer small {
     animation: appear 0.3s ease-out;
   }
 
-  #menu-toggle:checked ~ form {
-    display: flex;
-    animation: appear 0.3s ease-out;
+  header form {
+    margin-left: auto;
+  }
+
+  header form:focus-within input {
+    width: calc(100% - 4rem);
+  }
+
+  header form:focus-within button {
+    right: calc(100% - 3rem);
   }
 
   nav ul {
@@ -674,11 +839,26 @@ footer small {
     border-bottom: 1px solid var(--light-gray);
   }
 
+  nav label {
+    justify-content: space-between;
+  }
+
   nav li ul {
     position: static;
-    display: block;
     padding: 0 0 0 1rem;
     border: none;
+  }
+
+  nav li:hover ul, nav li:focus-within ul {
+    display: none;
+  }
+
+  #submenu-toggle:checked ~ ul {
+    display: block;
+  }
+
+  #submenu-toggle:checked + label svg {
+    transform: rotate(180deg);
   }
 
   nav li li {
@@ -686,30 +866,41 @@ footer small {
     border: none;
   }
 
-  header input {
-    width: 100%;
-  }
-
-  header label[for="signin-toggle"] {
-    position: fixed;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    z-index: 10;
-    padding: 0.75rem;
-    color: var(--white);
-    background-color: var(--black);
-    border-radius: 50%;
-  }
-
   h2 {
     font-size: 1.75rem;
   }
 
-  .rooms, #articles, #contact {
+  .rooms, #products, #articles, #contact {
     grid-template-columns: 1fr;
   }
 
-  #products {
-    grid-template-columns: repeat(2, 1fr);
+  footer div {
+    justify-content: center;
+    text-align: center;
+  }
+
+  footer div:first-child {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  footer a + p {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  footer div + div p {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #reviews div, #reviews label {
+    animation-play-state: paused;
   }
 }
